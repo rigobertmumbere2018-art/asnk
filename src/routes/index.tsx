@@ -1,9 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, ShieldCheck, BadgeCheck, Lightbulb, Award, HandHeart, Users } from "lucide-react";
-import heroAsset from "@/assets/hero-scouts-drapeau.jpg.asset.json";
+const heroAsset = { url: "https://pub-09215c6a4e1441598c606e92ab2a3793.r2.dev/a/v1/576f8e4d-1ed9-4839-9a34-ca86e6082572/0ed3a12f-6f60-471d-9631-3057bf879c16/hero-scouts-drapeau.jpg" };
 
 import ceremonyImg from "@/assets/scouts-ceremony.jpg";
-import commissaireAsset from "@/assets/commissaire-jack-makutano.jpg.asset.json";
+const commissaireAsset = { url: "https://pub-09215c6a4e1441598c606e92ab2a3793.r2.dev/a/v1/576f8e4d-1ed9-4839-9a34-ca86e6082572/477727ba-2535-48cd-bc3e-7582c8d92d1b/commissaire-jack-makutano.jpg" };
 import { Reveal } from "@/components/site/Reveal";
 import { Counter } from "@/components/site/Counter";
 
