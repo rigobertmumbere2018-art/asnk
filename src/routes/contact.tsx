@@ -5,14 +5,22 @@ import { Mail, MapPin, Phone } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
+import { CONTACT } from "@/lib/institutional";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact — Scouts du Nord-Kivu" },
-      { name: "description", content: "Contactez l'Association des Scouts du Nord-Kivu : téléphone, email, adresse et formulaire de contact." },
+      { title: "Contact — Association des Scouts du Nord-Kivu (ASNK)" },
+      {
+        name: "description",
+        content:
+          "Coordonnées officielles de l’Association des Scouts du Nord-Kivu : adresse à Goma, téléphone et adresse e-mail.",
+      },
       { property: "og:title", content: "Contact — Scouts du Nord-Kivu" },
-      { property: "og:description", content: "Nous écrire, nous appeler, nous rendre visite." },
+      {
+        property: "og:description",
+        content: "Nous écrire, nous appeler ou nous rendre visite à Goma.",
+      },
     ],
   }),
   component: Page,
@@ -26,19 +34,51 @@ function Page() {
       <section className="mx-auto grid max-w-7xl gap-12 px-5 py-20 lg:grid-cols-[1fr_2fr] lg:px-8">
         <Reveal>
           <div className="space-y-6">
-            {[
-              { I: MapPin, l: "Adresse", v: "Goma, Nord-Kivu, RDC" },
-              { I: Phone, l: "Téléphone", v: "+243 000 000 000" },
-              { I: Mail, l: "Email", v: "contact@scouts-nordkivu.org" },
-            ].map(({ I, l, v }) => (
-              <div key={l} className="flex items-start gap-4 rounded-2xl border border-white/10 bg-card p-5">
-                <span className="grid size-10 place-items-center rounded-xl bg-scout-green/15 text-scout-green"><I className="size-5" /></span>
-                <div>
-                  <div className="text-xs uppercase tracking-wider text-white/50">{l}</div>
-                  <div className="mt-1 text-base text-white">{v}</div>
-                </div>
+            <div className="flex items-start gap-4 rounded-2xl border border-white/10 bg-card p-5">
+              <span className="grid size-10 place-items-center rounded-xl bg-scout-green/15 text-scout-green">
+                <MapPin className="size-5" />
+              </span>
+              <div>
+                <div className="text-xs uppercase tracking-wider text-white/50">Adresse physique</div>
+                <div className="mt-1 text-base leading-relaxed text-white">{CONTACT.address}</div>
               </div>
-            ))}
+            </div>
+
+            <div className="flex items-start gap-4 rounded-2xl border border-white/10 bg-card p-5">
+              <span className="grid size-10 place-items-center rounded-xl bg-scout-green/15 text-scout-green">
+                <Phone className="size-5" />
+              </span>
+              <div>
+                <div className="text-xs uppercase tracking-wider text-white/50">Téléphones</div>
+                <ul className="mt-1 space-y-2 text-base text-white">
+                  {CONTACT.phones.map((phone) => (
+                    <li key={phone}>
+                      <a className="transition hover:text-scout-green" href={`tel:${phone.replaceAll(" ", "")}`}>
+                        {phone}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-4 rounded-2xl border border-white/10 bg-card p-5">
+              <span className="grid size-10 place-items-center rounded-xl bg-scout-green/15 text-scout-green">
+                <Mail className="size-5" />
+              </span>
+              <div>
+                <div className="text-xs uppercase tracking-wider text-white/50">E-mail</div>
+                <ul className="mt-1 space-y-2 text-base text-white">
+                  {CONTACT.emails.map((email) => (
+                    <li key={email}>
+                      <a className="break-all transition hover:text-scout-green" href={`mailto:${email}`}>
+                        {email}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
           </div>
         </Reveal>
         <Reveal delay={150}>
@@ -58,7 +98,7 @@ function Page() {
                 status: "en_attente",
                 full_name: name,
                 email,
-                message: message,
+                message,
                 data: { subject, source: "formulaire_contact" },
               });
               setSending(false);
@@ -78,9 +118,17 @@ function Page() {
             <Field label="Sujet" name="subject" required />
             <div>
               <label className="text-xs uppercase tracking-wider text-white/50">Message</label>
-              <textarea required name="message" rows={6} className="mt-2 w-full rounded-xl border border-white/10 bg-scout-deep px-4 py-3 text-white outline-none transition focus:border-scout-green" />
+              <textarea
+                required
+                name="message"
+                rows={6}
+                className="mt-2 w-full rounded-xl border border-white/10 bg-scout-deep px-4 py-3 text-white outline-none transition focus:border-scout-green"
+              />
             </div>
-            <button disabled={sending} className="inline-flex h-12 items-center gap-2 rounded-full bg-scout-green px-6 text-sm font-medium text-scout-deep transition hover:opacity-90 disabled:opacity-50">
+            <button
+              disabled={sending}
+              className="inline-flex h-12 items-center gap-2 rounded-full bg-scout-green px-6 text-sm font-medium text-scout-deep transition hover:opacity-90 disabled:opacity-50"
+            >
               {sending ? "Envoi…" : "Envoyer le message"}
             </button>
           </form>
@@ -94,7 +142,10 @@ function Field({ label, ...props }: React.InputHTMLAttributes<HTMLInputElement> 
   return (
     <div>
       <label className="text-xs uppercase tracking-wider text-white/50">{label}</label>
-      <input {...props} className="mt-2 w-full rounded-xl border border-white/10 bg-scout-deep px-4 py-3 text-white outline-none transition focus:border-scout-green" />
+      <input
+        {...props}
+        className="mt-2 w-full rounded-xl border border-white/10 bg-scout-deep px-4 py-3 text-white outline-none transition focus:border-scout-green"
+      />
     </div>
   );
 }

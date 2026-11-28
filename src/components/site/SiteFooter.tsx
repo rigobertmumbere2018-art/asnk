@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Facebook, Instagram, Mail, MapPin, Phone, Youtube } from "lucide-react";
+import { CONTACT } from "@/lib/institutional";
 
 export function SiteFooter() {
   return (
@@ -39,9 +40,22 @@ export function SiteFooter() {
         <div>
           <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-white/40">Contact</h3>
           <ul className="mt-4 space-y-3 text-sm text-white/75">
-            <li className="flex items-start gap-2"><MapPin className="size-4 shrink-0 mt-0.5 text-scout-green" /> Goma, Nord-Kivu, RDC</li>
-            <li className="flex items-start gap-2"><Phone className="size-4 shrink-0 mt-0.5 text-scout-green" /> +243 000 000 000</li>
-            <li className="flex items-start gap-2"><Mail className="size-4 shrink-0 mt-0.5 text-scout-green" /> contact@scouts-nordkivu.org</li>
+            <li className="flex items-start gap-2">
+              <MapPin className="size-4 shrink-0 mt-0.5 text-scout-green" />
+              <span>{CONTACT.address}</span>
+            </li>
+            {CONTACT.phones.map((phone) => (
+              <li key={phone} className="flex items-center gap-2">
+                <Phone className="size-4 shrink-0 text-scout-green" />
+                <a href={`tel:${phone.replaceAll(" ", "")}`} className="transition hover:text-white">{phone}</a>
+              </li>
+            ))}
+            {CONTACT.emails.map((email) => (
+              <li key={email} className="flex items-center gap-2">
+                <Mail className="size-4 shrink-0 text-scout-green" />
+                <a href={`mailto:${email}`} className="break-all transition hover:text-white">{email}</a>
+              </li>
+            ))}
           </ul>
           <div className="mt-5 flex gap-2">
             {[Facebook, Instagram, Youtube].map((Icon, i) => (
