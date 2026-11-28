@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Facebook, Instagram, Mail, MapPin, Phone, Youtube } from "lucide-react";
+import { Facebook, Instagram, Linkedin, Mail, MapPin, Phone } from "lucide-react";
 import { CONTACT } from "@/lib/institutional";
 
 export function SiteFooter() {
@@ -58,8 +58,20 @@ export function SiteFooter() {
             ))}
           </ul>
           <div className="mt-5 flex gap-2">
-            {[Facebook, Instagram, Youtube].map((Icon, i) => (
-              <a key={i} href={i === 1 ? "https://www.instagram.com/asnk.fesco/" : "#"} target={i === 1 ? "_blank" : undefined} rel={i === 1 ? "noopener noreferrer" : undefined} aria-label="Réseau social" className="grid size-9 place-items-center rounded-full border border-white/15 text-white/70 transition hover:bg-white/5 hover:text-white">
+            {[
+              { label: "Facebook", Icon: Facebook, href: "https://www.facebook.com/profile.php?id=100068019744192" },
+              { label: "Instagram", Icon: Instagram, href: "https://www.instagram.com/asnk.fesco/" },
+              { label: "LinkedIn", Icon: Linkedin, href: "https://www.linkedin.com/company/association-des-scouts-du-nord-kivu-asnk/" },
+            ].map(({ label, Icon, href }) => (
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`ASNK sur ${label}`}
+                title={`ASNK sur ${label}`}
+                className="grid size-9 place-items-center rounded-full border border-white/15 text-white/70 transition hover:bg-white/5 hover:text-white"
+              >
                 <Icon className="size-4" />
               </a>
             ))}
