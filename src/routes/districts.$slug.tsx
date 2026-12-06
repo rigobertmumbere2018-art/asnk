@@ -39,6 +39,20 @@ type ScoutGroup = {
   adult_volunteers: number;
 };
 
+const DISTRICT_FALLBACKS: Record<string, { name: string; code: string }> = {
+  "beni-territoire": { name: "District Scout de Beni Territoire", code: "DSBT" },
+  "beni-ville": { name: "District Scout de Beni Ville", code: "DSBV" },
+  butembo: { name: "District Scout de Butembo", code: "DSB" },
+  goma: { name: "District Scout de Goma", code: "DSG" },
+  lubero: { name: "District Scout de Lubero", code: "DSL" },
+  masisi: { name: "District Scout de Masisi", code: "DSM" },
+  mughulungu: { name: "District Scout de Mughulungu", code: "DSMU" },
+  nyiragongo: { name: "District Scout de Nyiragongo", code: "DSN" },
+  rutshuru: { name: "District Scout de Rutshuru", code: "DSR" },
+  walikale: { name: "District Scout de Walikale", code: "DSW" },
+  luholu: { name: "District Scout de la Luholu", code: "DSLH" },
+};
+
 function parseList(value: unknown): Array<{ label?: string; name?: string; url?: string; value?: string }> {
   if (Array.isArray(value)) return value as Array<{ label?: string; name?: string; url?: string; value?: string }>;
   if (typeof value === "string") {
@@ -72,9 +86,34 @@ function Page() {
         .eq("slug", slug)
         .maybeSingle();
       if (!active) return;
-      if (districtError || !data) {
+      if (districtError) {
         setError(true);
         setDistrict(null);
+        setGroups([]);
+        setLoading(false);
+        return;
+      }
+      if (!data) {
+        const fallback = DISTRICT_FALLBACKS[slug];
+        if (!fallback) {
+          setError(true);
+          setDistrict(null);
+        } else {
+          setDistrict({
+            id: slug,
+            slug,
+            name: fallback.name,
+            code: fallback.code,
+            description: "Les informations détaillées de ce district ne sont pas encore publiées.",
+            history: null,
+            commissioner_name: null,
+            office_address: null,
+            phone: null,
+            professional_email: null,
+            other_contacts: null,
+            social_links: null,
+          });
+        }
         setGroups([]);
         setLoading(false);
         return;
