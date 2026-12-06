@@ -220,6 +220,7 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
   '/districts': typeof DistrictsRoute
+  '/districts/$slug': typeof DistrictsSlugRoute
   '/documents': typeof DocumentsRoute
   '/evenements': typeof EvenementsRoute
   '/galerie': typeof GalerieRoute
@@ -249,6 +250,7 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
   '/districts': typeof DistrictsRoute
+  '/districts/$slug': typeof DistrictsSlugRoute
   '/documents': typeof DocumentsRoute
   '/evenements': typeof EvenementsRoute
   '/galerie': typeof GalerieRoute
@@ -308,6 +310,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/contact'
     | '/districts'
+    | '/districts/$slug'
     | '/documents'
     | '/evenements'
     | '/galerie'
@@ -336,6 +339,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/contact'
     | '/districts'
+    | '/districts/$slug'
     | '/documents'
     | '/evenements'
     | '/galerie'
