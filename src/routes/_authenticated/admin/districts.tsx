@@ -87,6 +87,7 @@ function Page() {
   const approved=groups.filter(g=>g.status==="approved");
   const young=approved.reduce((n,g)=>n+(Number(g.young_members)||0),0);
   const adults=approved.reduce((n,g)=>n+(Number(g.adult_volunteers)||0),0);
+  const verifiedEffectifs=approved.length>0&&approved.every(g=>Number(g.young_members)>0&&Number(g.adult_volunteers)>0);
   const pending=proposals.filter(p=>p.status==="pending"||p.status==="revision_requested");
   const field="mt-1 w-full rounded-xl border border-white/10 bg-scout-deep px-3 py-2.5 text-sm text-white outline-none focus:border-scout-green/60";
   const label="block text-xs font-medium text-white/60";
@@ -163,8 +164,8 @@ function Page() {
       </div>
       <div className="mt-4 rounded-2xl border border-white/10 bg-card p-5">
         <p className="text-xs uppercase tracking-wider text-white/45">Effectifs approuvés de l'ASNK</p>
-        <p className="mt-1 text-xl font-semibold">{approved.length? (young+adults).toLocaleString("fr-FR"):"À renseigner"}</p>
-        <p className="mt-1 text-xs text-white/50">{approved.length?young.toLocaleString("fr-FR")+" jeunes · "+adults.toLocaleString("fr-FR")+" adultes bénévoles":"Les effectifs seront affichés après validation des données."}</p>
+        <p className="mt-1 text-xl font-semibold">{verifiedEffectifs?(young+adults).toLocaleString("fr-FR"):"—"}</p>
+        <p className="mt-1 text-xs text-white/50">{verifiedEffectifs?young.toLocaleString("fr-FR")+" jeunes · "+adults.toLocaleString("fr-FR")+" adultes bénévoles":"Les effectifs individuels ne sont pas consolidés dans cette vue."}</p>
       </div>
 
       {loading?<div className="flex justify-center py-16"><Loader2 className="size-6 animate-spin text-white/60"/></div>:(
@@ -197,7 +198,7 @@ function Page() {
             </div>
             <div className="mt-4 flex justify-end"><button disabled={saving} onClick={addGroup} className="inline-flex items-center gap-2 rounded-full border border-scout-green/40 px-5 py-2.5 text-sm text-scout-green"><Users className="size-4"/>Ajouter le groupe approuvé</button></div>
             <div className="mt-6 overflow-x-auto"><table className="w-full min-w-[700px] text-left text-sm"><thead className="text-xs uppercase tracking-wider text-white/45"><tr><th className="p-3">Groupe</th><th className="p-3">District</th><th className="p-3">Jeunes</th><th className="p-3">Adultes</th><th className="p-3">Statut</th><th className="p-3">Action</th></tr></thead><tbody className="divide-y divide-white/5">
-              {groups.map(g=><tr key={g.id}><td className="p-3">{g.name}<div className="text-xs text-white/45">{g.locality||"Localité à renseigner"}</div></td><td className="p-3">{districts.find(d=>d.id===g.district_id)?.name||"District"}</td><td className="p-3">{g.young_members}</td><td className="p-3">{g.adult_volunteers}</td><td className="p-3">{g.status}</td><td className="p-3"><div className="flex gap-2">{g.status!=="approved"&&<button onClick={()=>setGroupStatus(g,"approved")} className="rounded-full bg-scout-green/15 px-3 py-1 text-xs text-scout-green">Approuver</button>}{g.status!=="rejected"&&<button onClick={()=>setGroupStatus(g,"rejected")} className="rounded-full border border-white/10 px-3 py-1 text-xs text-white/65">Rejeter</button>}</div></td></tr>)}
+              {groups.map(g=><tr key={g.id}><td className="p-3">{g.name}{g.locality&&<div className="text-xs text-white/45">{g.locality}</div>}</td><td className="p-3">{districts.find(d=>d.id===g.district_id)?.name||"District"}</td><td className="p-3">{Number(g.young_members)>0?Number(g.young_members).toLocaleString("fr-FR"):"—"}</td><td className="p-3">{Number(g.adult_volunteers)>0?Number(g.adult_volunteers).toLocaleString("fr-FR"):"—"}</td><td className="p-3">{g.status}</td><td className="p-3"><div className="flex gap-2">{g.status!=="approved"&&<button onClick={()=>setGroupStatus(g,"approved")} className="rounded-full bg-scout-green/15 px-3 py-1 text-xs text-scout-green">Approuver</button>}{g.status!=="rejected"&&<button onClick={()=>setGroupStatus(g,"rejected")} className="rounded-full border border-white/10 px-3 py-1 text-xs text-white/65">Rejeter</button>}</div></td></tr>)}
               {groups.length===0&&<tr><td colSpan={6} className="p-6 text-center text-white/50">Aucun groupe enregistré pour le moment.</td></tr>}
             </tbody></table></div>
           </section>
