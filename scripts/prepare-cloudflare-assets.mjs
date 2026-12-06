@@ -15,11 +15,7 @@ const temp = mkdtempSync(path.join(tmpdir(), "asnk-assets-"));
 
 try {
   if (process.platform === "win32") {
-    const quotePowerShell = (value) => value.replace(/'/g, "''");
-    const command = `Expand-Archive -LiteralPath '${quotePowerShell(archive)}' -DestinationPath '${quotePowerShell(temp)}' -Force`;
-    execFileSync("powershell.exe", ["-NoLogo", "-NoProfile", "-NonInteractive", "-Command", command], {
-      stdio: "inherit",
-    });
+    execFileSync("tar", ["-xf", archive, "-C", temp], { stdio: "inherit" });
   } else {
     execFileSync("unzip", ["-q", archive, "-d", temp], { stdio: "inherit" });
   }
@@ -40,3 +36,4 @@ try {
 } finally {
   rmSync(temp, { recursive: true, force: true });
 }
+
