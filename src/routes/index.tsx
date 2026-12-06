@@ -104,23 +104,23 @@ function Index() {
       {/* MESSAGE COMMISSAIRE */}
       <section className="relative bg-gradient-to-b from-transparent via-scout-purple/10 to-transparent">
         <div className="mx-auto max-w-7xl px-5 py-28 lg:px-8">
-          <div className="grid gap-12 lg:grid-cols-[1fr_2fr] lg:items-center">
-            <Reveal>
-              <div className="relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-3xl ring-1 ring-white/10">
+          <div className="grid grid-cols-[minmax(0,3fr)_minmax(0,8fr)] items-center gap-4 sm:gap-6 lg:gap-12">
+            <Reveal className="min-w-0">
+              <div className="relative mx-auto aspect-[4/5] w-full max-w-[18rem] overflow-hidden rounded-2xl ring-1 ring-white/10 sm:rounded-3xl">
                 <img src={commissaireAsset.url} alt="Jack MAKUTANO, Commissaire Provincial des Scouts du Nord-Kivu" width={800} height={1024} loading="lazy" className="size-full object-cover" />
               </div>
             </Reveal>
-            <div>
+            <div className="min-w-0">
               <Reveal>
-                <p className="text-xs uppercase tracking-[0.3em] text-scout-purple">Message du Commissaire Provincial</p>
+                <p className="break-words text-[0.65rem] uppercase tracking-[0.16em] text-scout-purple sm:text-xs sm:tracking-[0.3em]">Message du Commissaire Provincial</p>
               </Reveal>
               <Reveal delay={120}>
-                <blockquote className="mt-6 text-balance text-3xl font-medium leading-snug text-white sm:text-4xl">
+                <blockquote className="mt-3 break-words text-pretty text-base font-medium leading-snug text-white min-[420px]:text-lg sm:mt-6 sm:text-2xl lg:text-4xl">
                   « Le scout du Nord-Kivu se lève chaque matin pour servir. Notre province a besoin de jeunes debout, formés, libres — c'est notre mission. »
                 </blockquote>
               </Reveal>
               <Reveal delay={240}>
-                <p className="mt-6 text-sm uppercase tracking-wider text-white/55">— Jack MAKUTANO, dit Pekinois · Commissaire Provincial</p>
+                <p className="mt-3 break-words text-[0.65rem] uppercase tracking-wide text-white/55 sm:mt-6 sm:text-sm sm:tracking-wider">— Jack MAKUTANO, dit Pekinois · Commissaire Provincial</p>
               </Reveal>
             </div>
           </div>
