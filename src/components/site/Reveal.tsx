@@ -26,17 +26,22 @@ export function Reveal({
       return;
     }
 
+    const fallback = window.setTimeout(() => setVisible(true), 900);
     const io = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
           setVisible(true);
+          window.clearTimeout(fallback);
           io.disconnect();
         }
       },
       { threshold: 0.12, rootMargin: "0px 0px -60px 0px" },
     );
     io.observe(el);
-    return () => io.disconnect();
+    return () => {
+      window.clearTimeout(fallback);
+      io.disconnect();
+    };
   }, []);
 
   const Component = Tag as React.ElementType;
@@ -54,4 +59,3 @@ export function Reveal({
     </Component>
   );
 }
-
