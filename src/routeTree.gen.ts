@@ -15,6 +15,7 @@ import { Route as ActualitesRouteImport } from './routes/actualites'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DistrictsRouteImport } from './routes/districts'
+import { Route as DistrictsSlugRouteImport } from './routes/districts.$slug'
 import { Route as DocumentsRouteImport } from './routes/documents'
 import { Route as EvenementsRouteImport } from './routes/evenements'
 import { Route as GalerieRouteImport } from './routes/galerie'
@@ -64,6 +65,11 @@ const ContactRoute = ContactRouteImport.update({
 const DistrictsRoute = DistrictsRouteImport.update({
   id: '/districts',
   path: '/districts',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DistrictsSlugRoute = DistrictsSlugRouteImport.update({
+  id: '/districts/$slug',
+  path: '/districts/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DocumentsRoute = DocumentsRouteImport.update({
@@ -185,6 +191,7 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
   '/districts': typeof DistrictsRoute
+  '/districts/$slug': typeof DistrictsSlugRoute
   '/documents': typeof DocumentsRoute
   '/evenements': typeof EvenementsRoute
   '/galerie': typeof GalerieRoute
@@ -213,6 +220,7 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
   '/districts': typeof DistrictsRoute
+  '/districts/$slug': typeof DistrictsSlugRoute
   '/documents': typeof DocumentsRoute
   '/evenements': typeof EvenementsRoute
   '/galerie': typeof GalerieRoute
@@ -242,6 +250,7 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
   '/districts': typeof DistrictsRoute
+  '/districts/$slug': typeof DistrictsSlugRoute
   '/documents': typeof DocumentsRoute
   '/evenements': typeof EvenementsRoute
   '/galerie': typeof GalerieRoute
@@ -272,6 +281,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/contact'
     | '/districts'
+    | '/districts/$slug'
     | '/documents'
     | '/evenements'
     | '/galerie'
@@ -300,6 +310,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/contact'
     | '/districts'
+    | '/districts/$slug'
     | '/documents'
     | '/evenements'
     | '/galerie'
@@ -328,6 +339,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/contact'
     | '/districts'
+    | '/districts/$slug'
     | '/documents'
     | '/evenements'
     | '/galerie'
@@ -358,6 +370,7 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRoute
   ContactRoute: typeof ContactRoute
   DistrictsRoute: typeof DistrictsRoute
+  DistrictsSlugRoute: typeof DistrictsSlugRoute
   DocumentsRoute: typeof DocumentsRoute
   EvenementsRoute: typeof EvenementsRoute
   GalerieRoute: typeof GalerieRoute
@@ -410,6 +423,13 @@ declare module '@tanstack/react-router' {
       path: '/districts'
       fullPath: '/districts'
       preLoaderRoute: typeof DistrictsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/districts/$slug': {
+      id: '/districts/$slug'
+      path: '/districts/$slug'
+      fullPath: '/districts/$slug'
+      preLoaderRoute: typeof DistrictsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/documents': {
@@ -628,6 +648,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRoute,
   ContactRoute: ContactRoute,
   DistrictsRoute: DistrictsRoute,
+  DistrictsSlugRoute: DistrictsSlugRoute,
   DocumentsRoute: DocumentsRoute,
   EvenementsRoute: EvenementsRoute,
   GalerieRoute: GalerieRoute,
