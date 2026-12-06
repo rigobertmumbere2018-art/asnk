@@ -87,8 +87,26 @@ function Page() {
         .maybeSingle();
       if (!active) return;
       if (districtError) {
-        setError(true);
-        setDistrict(null);
+        const fallback = DISTRICT_FALLBACKS[slug];
+        if (!fallback) {
+          setError(true);
+          setDistrict(null);
+        } else {
+          setDistrict({
+            id: slug,
+            slug,
+            name: fallback.name,
+            code: fallback.code,
+            description: "Les informations détaillées sont temporairement indisponibles. Les autres champs ne sont pas renseignés.",
+            history: null,
+            commissioner_name: null,
+            office_address: null,
+            phone: null,
+            professional_email: null,
+            other_contacts: null,
+            social_links: null,
+          });
+        }
         setGroups([]);
         setLoading(false);
         return;
