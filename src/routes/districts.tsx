@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, Outlet, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { PageHero } from "@/components/site/PageHero";
 import { Reveal } from "@/components/site/Reveal";
@@ -39,6 +39,7 @@ const DISTRICT_LIST: District[] = [
 ];
 
 function Page() {
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
   const [districts, setDistricts] = useState<District[]>(DISTRICT_LIST);
 
   useEffect(() => {
@@ -73,6 +74,8 @@ function Page() {
 
   return (
     <>
+      {pathname === "/districts" && (
+        <>
       <PageHero
         eyebrow="Les Districts"
         title="Onze districts au cœur du Nord-Kivu."
@@ -104,6 +107,9 @@ function Page() {
           ))}
         </div>
       </section>
+        </>
+      )}
+      <Outlet />
     </>
   );
 }
