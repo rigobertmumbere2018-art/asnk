@@ -25,6 +25,7 @@ import {
   Users2,
   Settings
 } from "lucide-react";
+import { CalendarDays, Layers3, Sprout } from "lucide-react";
 import chasseAsset from "@/assets/grande-chasse-scout.jpg.asset.json";
 const community = chasseAsset.url;
 
@@ -160,6 +161,96 @@ function Page() {
               <img src={community} alt="Scouts en action" loading="lazy" className="size-full object-cover" />
             </div>
           </Reveal>
+        </div>
+      </section>
+
+      {/* CHRONOLOGIE DOCUMENTÉE DU SCOUTISME AU NORD-KIVU */}
+      <section className="border-y border-white/10 bg-white/[0.025] py-24">
+        <div className="mx-auto max-w-7xl px-5 lg:px-8">
+          <Reveal>
+            <p className="text-xs uppercase tracking-[0.3em] text-scout-green">Repères historiques</p>
+            <h2 className="mt-4 max-w-3xl text-balance text-3xl font-semibold text-white sm:text-4xl">
+              Notre histoire : le scoutisme au Nord-Kivu
+            </h2>
+            <p className="mt-4 max-w-2xl text-white/65">
+              Une chronologie issue du récit historique consacré au développement du mouvement dans la région.
+            </p>
+          </Reveal>
+
+          <ol className="relative mt-12 grid gap-5 before:absolute before:bottom-5 before:left-[1.15rem] before:top-5 before:w-px before:bg-scout-green/30 md:grid-cols-2 md:before:hidden xl:grid-cols-3">
+            {[
+              { date: "Après la Seconde Guerre mondiale", text: "Le récit mentionne une première troupe scoute au collège Alfajiri, à Bukavu, sous l’impulsion du père Georges Defour." },
+              { date: "Vers 1955", text: "Le scoutisme s’implante à Goma, notamment grâce au père Aubret, et une première meute est mise en place." },
+              { date: "Vers 1957", text: "Jean Wauters est sollicité pour assister le commissaire de district à Goma." },
+              { date: "Années 1960", text: "Le mouvement se développe à Rutshuru, Vitshumbi, Kirotshe, Matanda, Walikale et Butembo. Le document cite l’unité Saint-Dominique-Savio de Kitatumba." },
+              { date: "1968", text: "Selon le récit, Goma devient le siège du district du Nord-Kivu, dirigé par Pierre Tchenga." },
+              { date: "1994", text: "La première conférence provinciale se tient et adopte le règlement d’ordre intérieur de l’ASNK." },
+              { date: "1997", text: "Le document situe la création du district de Rutshuru à cette année." },
+              { date: "2005–2006", text: "La création du district de Beni est située dans cette période par le document." },
+              { date: "2006", text: "Les districts sont réorganisés en fonction des entités géographiques et administratives." },
+            ].map((item, index) => (
+              <li key={item.date} className="relative pl-12 md:pl-0">
+                <Reveal delay={(index % 3) * 60} className="h-full rounded-2xl border border-white/10 bg-[#111d40] p-6 md:min-h-44">
+                  <span className="absolute left-[0.52rem] top-7 size-5 rounded-full border-4 border-[#111d40] bg-scout-green shadow-[0_0_0_1px_rgb(104_210_150/35%)] md:hidden" />
+                  <span className="inline-flex items-center gap-2 text-sm font-semibold text-scout-green">
+                    <CalendarDays className="size-4" aria-hidden="true" />
+                    {item.date}
+                  </span>
+                  <p className="mt-3 text-sm leading-relaxed text-white/70">{item.text}</p>
+                </Reveal>
+              </li>
+            ))}
+          </ol>
+
+          <div className="mt-20 grid gap-12 lg:grid-cols-[1fr_1.2fr]">
+            <Reveal className="rounded-3xl border border-white/10 bg-white/[0.035] p-7 sm:p-9">
+              <div className="flex items-center gap-3">
+                <Layers3 className="size-6 text-scout-green" aria-hidden="true" />
+                <h3 className="text-2xl font-semibold text-white">L’organisation de l’ASNK</h3>
+              </div>
+              <p className="mt-3 text-sm leading-relaxed text-white/65">
+                Les repères institutionnels du mouvement s’articulent à plusieurs niveaux :
+              </p>
+              <ol className="mt-6 space-y-3">
+                {[
+                  ["Conférence provinciale", "instance de rencontre et d’orientation"],
+                  ["Comité provincial", "organe de suivi et de contrôle"],
+                  ["Équipe provinciale", "coordination de la mise en œuvre"],
+                  ["Districts scouts", "organisation territoriale du mouvement"],
+                  ["Groupes scouts et unités", "Meute, Troupe, Compagnie et Clan"],
+                ].map(([title, detail], index) => (
+                  <li key={title} className="flex items-start gap-4 rounded-xl border border-white/5 bg-white/[0.025] p-4">
+                    <span className="grid size-7 shrink-0 place-items-center rounded-full bg-scout-green/15 text-xs font-semibold text-scout-green">{index + 1}</span>
+                    <span className="text-sm leading-relaxed text-white/70"><strong className="font-semibold text-white">{title}</strong><br />{detail}</span>
+                  </li>
+                ))}
+              </ol>
+            </Reveal>
+
+            <Reveal delay={100} className="rounded-3xl border border-white/10 bg-white/[0.035] p-7 sm:p-9">
+              <div className="flex items-center gap-3">
+                <Sprout className="size-6 text-scout-green" aria-hidden="true" />
+                <h3 className="text-2xl font-semibold text-white">Les valeurs du scoutisme</h3>
+              </div>
+              <p className="mt-3 text-sm leading-relaxed text-white/65">
+                Une éducation qui aide chacune et chacun à grandir, à agir et à prendre sa place dans la communauté.
+              </p>
+              <ul className="mt-7 grid gap-3 sm:grid-cols-2">
+                {[
+                  "Responsabilité", "Autodiscipline", "Solidarité", "Service communautaire",
+                  "Engagement citoyen", "Apprentissage par l’action", "Promesse et loi scoutes",
+                ].map((value) => (
+                  <li key={value} className="flex items-center gap-3 rounded-xl border border-white/5 bg-white/[0.025] p-4 text-sm text-white/75">
+                    <span className="size-2 shrink-0 rounded-full bg-scout-green" />{value}
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-8 flex gap-3 border-t border-white/10 pt-5 text-xs leading-relaxed text-white/45">
+                <CalendarDays className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+                <p>Référence : Isidore MWAMBA DIBA, dit Panthère Active, « Une brève historique du scoutisme au Nord-Kivu jusqu'à nos jours », période 2003–2004.</p>
+              </div>
+            </Reveal>
+          </div>
         </div>
       </section>
 
@@ -328,3 +419,4 @@ function Page() {
     </>
   );
 }
+

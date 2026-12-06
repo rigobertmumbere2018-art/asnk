@@ -14,6 +14,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteHeader } from "../components/site/SiteHeader";
 import { SiteFooter } from "../components/site/SiteFooter";
 import { SonnerHost } from "../components/ui/sonner-host";
+import { SiteLoader } from "../components/site/SiteLoader";
 
 function NotFoundComponent() {
   return (
@@ -135,7 +136,9 @@ function RootComponent() {
         </main>
         <SiteFooter />
         <SonnerHost />
+        <SiteLoader />
       </div>
     </QueryClientProvider>
   );
 }
+
