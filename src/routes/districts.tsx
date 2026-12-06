@@ -24,6 +24,8 @@ type District = {
   displayName: string;
 };
 
+type DistrictReferenceSummary = { slug: string; administrative_center: string | null };
+
 const DISTRICT_LIST: District[] = [
   { id: "beni-territoire", slug: "beni-territoire", name: "District Scout de Beni Territoire", displayName: "Beni Territoire", code: "DSBT" },
   { id: "beni-ville", slug: "beni-ville", name: "District Scout de Beni Ville", displayName: "Beni Ville", code: "DSBV" },
@@ -41,16 +43,18 @@ const DISTRICT_LIST: District[] = [
 function Page() {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const [districts, setDistricts] = useState<District[]>(DISTRICT_LIST);
+  const [centers, setCenters] = useState<Record<string, string>>({});
 
   useEffect(() => {
     let active = true;
 
     void (async () => {
-      const { data } = await supabase
-        .from("districts")
-        .select("id, slug, name")
-        .order("name", { ascending: true });
+      const [districtResult, referenceResult] = await Promise.all([
+        supabase.from("districts").select("id, slug, name").order("name", { ascending: true }),
+        fetch("/api/district-reference").then(response => response.ok ? response.json() : null).catch(() => null),
+      ]);
 
+      const data = districtResult.data;
       if (!active || !Array.isArray(data) || data.length === 0) return;
 
       const savedBySlug = new Map(
@@ -65,6 +69,11 @@ function Page() {
           displayName: fallback.displayName,
         })),
       );
+      const references = (referenceResult?.data ?? []) as DistrictReferenceSummary[];
+      setCenters(Object.fromEntries(references.flatMap(reference => {
+        const center = reference.administrative_center?.trim();
+        return center ? [[reference.slug, center]] : [];
+      })));
     })();
 
     return () => {
@@ -102,6 +111,7 @@ function Page() {
                 <h2 className="mt-8 max-w-[17rem] text-xl font-semibold leading-snug text-white">
                   {district.displayName}
                 </h2>
+                {centers[district.slug] && <p className="mt-2 text-sm text-white/55">Centre administratif · {centers[district.slug]}</p>}
               </Link>
             </Reveal>
           ))}
