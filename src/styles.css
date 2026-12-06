@@ -203,6 +203,12 @@
   .site-loader__orbit {
     animation: none;
   }
+
+  .reveal-motion {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
 }
 
 .animate-reveal { animation: reveal-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; }

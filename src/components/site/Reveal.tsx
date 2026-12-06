@@ -18,6 +18,14 @@ export function Reveal({
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    if (
+      typeof IntersectionObserver === "undefined" ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      setVisible(true);
+      return;
+    }
+
     const io = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -37,7 +45,7 @@ export function Reveal({
       ref={ref as never}
       style={{ transitionDelay: `${delay}ms`, animationDelay: `${delay}ms` }}
       className={cn(
-        "transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]",
+        "reveal-motion transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]",
         visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6",
         className,
       )}
@@ -46,3 +54,4 @@ export function Reveal({
     </Component>
   );
 }
+
